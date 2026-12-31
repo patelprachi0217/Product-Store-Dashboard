@@ -36,7 +36,7 @@ export default function DashboardShell({ children, }: DashboardShellProps) {
     // Open or close sidebar
     const toggleSidebar = () => {
         setIsSidebarOpen((previousState) => !previousState)
-    };
+    }
 
     // Close sidebar
     const closeSidebar = () => {
