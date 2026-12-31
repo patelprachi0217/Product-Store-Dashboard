@@ -25,7 +25,7 @@ export default function ProductTable({ products, loading }: ProductTableProps) {
                 <tbody>
                     {loading ? (
                         <tr>
-                            <td colSpan={5} className="py-10 text-center text-grey">
+                            <td colSpan={6} className="py-10 text-center text-grey">
                                 Loading products...
                             </td>
                         </tr>
