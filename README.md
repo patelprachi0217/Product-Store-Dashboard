@@ -141,33 +141,6 @@ http://localhost:3000
 ```
 
 The application will automatically redirect to the Dashboard.
-
-## Data Handling
-
-This project uses a combination of local mock data and the DummyJSON API.
-
-- Product information is initially loaded from local mock data containing 12 or more products.
-- ProductContext manages product state across the application.
-- New and edited products are saved in browser Local Storage.
-- DummyJSON provides sample cart and user information for dashboard statistics, recent orders and top-selling products.
-
-**Note:** This is a frontend-only project. There is no backend or database. Product changes are stored in browser Local Storage and are not synchronized across devices or browsers. Dashboard order and revenue figures are sample data, not real store transactions.
-
-## Server and Client Components
-
-Next.js App Router supports both Server and Client Components.
-
-- **Server Components:** The Dashboard page uses an async Server Component to fetch dashboard data through `getDashboardData()`.
-- **Client Components:** Interactive components use `"use client"` where required, such as product search, filters, forms, navigation and ProductContext.
-- React hooks such as `useState` and `useEffect` are used for managing interactive features and product data.
-
-## Error and Loading Handling
-
-- `loading.tsx` displays a loading state while dashboard data is being loaded.
-- `error.tsx` provides an error message and a Try Again button.
-- Product details display a friendly Product Not Found message for invalid product IDs.
-- Product listing displays an empty state when no products match the selected filters.
-
 ---
 
 **Next.js Frontend Assignment – Product Store Admin Dashboard.**
