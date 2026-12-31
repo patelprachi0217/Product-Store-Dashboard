@@ -1,15 +1,10 @@
-
 "use client"
 
 import Link from "next/link"
 import { useParams } from "next/navigation"
 
 import { useProducts } from "@/context/ProductContext"
-import {
-    formatCurrency,
-    formatCategory,
-    getStatusColor,
-} from "@/lib/utils"
+import { formatCurrency, formatCategory, getStatusColor, } from "@/lib/utils"
 
 export default function ProductDetailsPage() {
     const params = useParams()
