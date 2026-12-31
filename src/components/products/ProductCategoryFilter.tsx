@@ -1,3 +1,5 @@
+import { SlidersHorizontal } from "lucide-react"
+import CustomDropdown from "@/components/ui/CustomDropdown"
 import { formatCategory } from "@/lib/utils"
 
 type Props = {
@@ -6,20 +8,27 @@ type Props = {
     setSelectedCategory: (value: string) => void
 }
 
-export default function ProductCategoryFilter({ categories, selectedCategory, setSelectedCategory, }: Props) {
-    return (
-        <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-primary sm:max-w-md"
-        >
-            <option value="all">All Categories</option>
+export default function ProductCategoryFilter({
+    categories,
+    selectedCategory,
+    setSelectedCategory,
+}: Props) {
 
-            {categories.map((category) => (
-                <option key={category} value={category}>
-                    {formatCategory(category)}
-                </option>
-            ))}
-        </select>
+    const categoryOptions = [
+        { value: "all", label: "All Categories" },
+        ...categories.map((category) => ({
+            value: category,
+            label: formatCategory(category),
+        })),
+    ]
+
+    return (
+        <CustomDropdown
+            options={categoryOptions}
+            selectedValue={selectedCategory}
+            setSelectedValue={setSelectedCategory}
+            icon={SlidersHorizontal}
+            placeholder="All Categories"
+        />
     )
 }

@@ -2,7 +2,11 @@
 
 import Link from "next/link"
 import { useProducts } from "@/context/ProductContext"
+import type { Product } from "@/types/product"
 import { useEffect, useState } from "react"
+import { toast } from "react-toastify"
+import EditProductModal from "@/components/products/EditProductModal"
+import { useRouter, usePathname } from "next/navigation"
 
 // Product Components
 import ProductSearch from "@/components/products/ProductSearch"
@@ -13,7 +17,7 @@ import ProductTable from "@/components/products/ProductTable"
 import ProductPagination from "@/components/products/ProductPagination"
 
 export default function ProductsPage() {
-    const { products } = useProducts()
+    const { products, loaded, deleteProduct, updateProduct } = useProducts()
 
     const [search, setSearch] = useState("")
     const [selectedCategory, setSelectedCategory] = useState("all")
@@ -22,6 +26,9 @@ export default function ProductsPage() {
     const [currentPage, setCurrentPage] = useState(1)
 
     const productsPerPage = 10
+    const router = useRouter()
+    const pathname = usePathname()
+    const [editingProduct, setEditingProduct] = useState<Product | null>(null)
 
     // Get unique categories (ignore uppercase and lowercase differences)
     const categories = products.reduce<string[]>((unique, product) => {
@@ -96,6 +103,26 @@ export default function ProductsPage() {
         setCurrentPage(1)
     }, [search, selectedCategory, selectedStatus])
 
+
+    // Delete product
+    function handleDelete(id: number) {
+        deleteProduct(id)
+        toast.success("Product deleted successfully!")
+    }
+
+    // Open edit popup
+    function handleEdit(product: Product) {
+        setEditingProduct(product)
+    }
+
+    // Update product
+    function handleUpdateProduct(updatedProduct: Product) {
+        updateProduct(updatedProduct)
+
+        setEditingProduct(null)
+
+        toast.success("Product updated successfully!")
+    }
     return (
         <div className="space-y-6 p-4 sm:p-6">
 
@@ -148,8 +175,19 @@ export default function ProductsPage() {
             {/* Products Table */}
             <ProductTable
                 products={paginatedProducts}
-                loading={false}
+                loading={!loaded}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
             />
+
+            {/* Edit Product Popup */}
+            {editingProduct && (
+                <EditProductModal
+                    product={editingProduct}
+                    onClose={() => setEditingProduct(null)}
+                    onSubmit={handleUpdateProduct}
+                />
+            )}
 
             {/* Pagination */}
             {sortedProducts.length > 0 && (

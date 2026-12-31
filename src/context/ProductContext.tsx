@@ -10,6 +10,7 @@ type ProductContextType = {
     loaded: boolean
     addProduct: (product: Product) => void
     updateProduct: (product: Product) => void
+    deleteProduct: (id: number) => void
 }
 
 const ProductContext = createContext<ProductContextType | undefined>(
@@ -17,6 +18,7 @@ const ProductContext = createContext<ProductContextType | undefined>(
 )
 
 export function ProductProvider({ children }: { children: ReactNode }) {
+
     const [products, setProducts] = useState<Product[]>(mockProducts)
     const [loaded, setLoaded] = useState(false)
 
@@ -57,14 +59,16 @@ export function ProductProvider({ children }: { children: ReactNode }) {
         )
     }
 
+    // Delete product
+    function deleteProduct(id: number) {
+        setProducts((prev) =>
+            prev.filter((product) => product.id !== id)
+        )
+    }
+
     return (
         <ProductContext.Provider
-            value={{
-                products,
-                loaded,
-                addProduct,
-                updateProduct,
-            }}
+            value={{ products, loaded, addProduct, updateProduct, deleteProduct, }}
         >
             {children}
         </ProductContext.Provider>

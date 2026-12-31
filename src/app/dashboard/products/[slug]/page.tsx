@@ -4,16 +4,26 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 
 import { useProducts } from "@/context/ProductContext"
-import { formatCurrency, formatCategory, getStatusColor, } from "@/lib/utils"
+import {
+    formatCurrency,
+    formatCategory,
+    getStatusColor,
+} from "@/lib/utils"
 
 export default function ProductDetailsPage() {
     const params = useParams()
+    const slug = params.slug as string
+
     const { products, loaded } = useProducts()
 
-    const id = Number(params.id)
-
-    // Find selected product
-    const product = products.find((item) => item.id === id)
+    // Find product using slug
+    const product = products.find(
+        (item) =>
+            item.title
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, "-") === slug
+    )
 
     // Loading state
     if (!loaded) {
@@ -25,7 +35,7 @@ export default function ProductDetailsPage() {
     }
 
     // Product not found
-    if (!product || isNaN(id)) {
+    if (!product) {
         return (
             <div className="space-y-4 p-6">
                 <h1 className="text-2xl font-semibold text-dark">
@@ -70,7 +80,7 @@ export default function ProductDetailsPage() {
                 </div>
 
                 <Link
-                    href={`/dashboard/products/${product.id}/edit`}
+                    href={`/dashboard/products/${slug}/edit`}
                     className="rounded-lg bg-primary px-5 py-3 text-center text-sm font-medium text-white hover:opacity-90"
                 >
                     Edit Product
@@ -109,6 +119,7 @@ export default function ProductDetailsPage() {
                             <p className="text-sm text-grey">
                                 Category
                             </p>
+
                             <p className="mt-1 font-medium text-dark">
                                 {formatCategory(product.category)}
                             </p>
@@ -118,6 +129,7 @@ export default function ProductDetailsPage() {
                             <p className="text-sm text-grey">
                                 Price
                             </p>
+
                             <p className="mt-1 font-semibold text-dark">
                                 {formatCurrency(product.price)}
                             </p>
@@ -127,6 +139,7 @@ export default function ProductDetailsPage() {
                             <p className="text-sm text-grey">
                                 Stock Quantity
                             </p>
+
                             <p className="mt-1 font-medium text-dark">
                                 {product.stock}
                             </p>
@@ -136,6 +149,7 @@ export default function ProductDetailsPage() {
                             <p className="text-sm text-grey">
                                 SKU
                             </p>
+
                             <p className="mt-1 font-medium text-dark">
                                 {product.sku}
                             </p>
