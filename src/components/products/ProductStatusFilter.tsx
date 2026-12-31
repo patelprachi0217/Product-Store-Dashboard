@@ -13,10 +13,7 @@ const statusOptions = [
     { value: "Out of Stock", label: "Out of Stock" },
 ]
 
-export default function ProductStatusFilter({
-    selectedStatus,
-    setSelectedStatus,
-}: Props) {
+export default function ProductStatusFilter({ selectedStatus, setSelectedStatus, }: Props) {
 
     return (
         <CustomDropdown
