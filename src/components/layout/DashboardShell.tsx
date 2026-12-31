@@ -14,10 +14,10 @@ type DashboardShellProps = {
 export default function DashboardShell({ children, }: DashboardShellProps) {
 
     // Mobile sidebar state
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
     // Get current URL
-    const pathname = usePathname();
+    const pathname = usePathname()
 
     // Set page title according to current route
     const pageTitle =
@@ -31,17 +31,17 @@ export default function DashboardShell({ children, }: DashboardShellProps) {
                         ? "Edit Product"
                         : pathname.startsWith("/dashboard/products/")
                             ? "Product Details"
-                            : "Dashboard";
+                            : "Dashboard"
 
     // Open or close sidebar
     const toggleSidebar = () => {
-        setIsSidebarOpen((previousState) => !previousState);
+        setIsSidebarOpen((previousState) => !previousState)
     };
 
     // Close sidebar
     const closeSidebar = () => {
-        setIsSidebarOpen(false);
-    };
+        setIsSidebarOpen(false)
+    }
 
     return (
         <div className="flex min-h-screen bg-white">
@@ -81,5 +81,5 @@ export default function DashboardShell({ children, }: DashboardShellProps) {
             </div>
 
         </div>
-    );
+    )
 }
