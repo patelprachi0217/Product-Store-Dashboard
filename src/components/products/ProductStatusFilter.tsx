@@ -14,7 +14,6 @@ const statusOptions = [
 ]
 
 export default function ProductStatusFilter({ selectedStatus, setSelectedStatus, }: Props) {
-
     return (
         <CustomDropdown
             options={statusOptions}
