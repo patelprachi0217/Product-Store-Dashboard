@@ -1,4 +1,3 @@
-
 import Link from "next/link"
 import type { Product } from "@/types/product"
 import { formatCurrency, formatCategory, getStatusColor } from "@/lib/utils"
@@ -47,17 +46,20 @@ export default function ProductTable({ products, loading }: ProductTableProps) {
                             <tr key={product.id} className="border-b border-gray-100">
                                 {/* Product */}
                                 <td className="px-5 py-4">
-                                    <div className="flex items-center gap-3">
+                                    <Link
+                                        href={`/dashboard/products/${product.id}`}
+                                        className="flex items-center gap-3 group"
+                                    >
                                         <img
                                             src={product.imageUrl}
                                             alt={product.title}
                                             className="h-12 w-12 rounded-lg object-cover"
                                         />
 
-                                        <span className="font-medium text-dark">
+                                        <span className="font-medium text-dark group-hover:text-primary">
                                             {product.title}
                                         </span>
-                                    </div>
+                                    </Link>
                                 </td>
 
                                 <td className="px-5 py-4 text-grey">

@@ -1,9 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
-import { getCategories } from "@/lib/api"
 import { useProducts } from "@/context/ProductContext"
+import { useEffect, useState } from "react"
 
 // Product Components
 import ProductSearch from "@/components/products/ProductSearch"
@@ -15,33 +14,31 @@ import ProductPagination from "@/components/products/ProductPagination"
 
 export default function ProductsPage() {
     const { products } = useProducts()
+
     const [search, setSearch] = useState("")
     const [selectedCategory, setSelectedCategory] = useState("all")
-    const [categories, setCategories] = useState<string[]>([])
     const [selectedStatus, setSelectedStatus] = useState("all")
     const [sortBy, setSortBy] = useState("default")
     const [currentPage, setCurrentPage] = useState(1)
+
     const productsPerPage = 10
 
-    const [loading, setLoading] = useState(true)
+    // Get unique categories (ignore uppercase and lowercase differences)
+    const categories = products.reduce<string[]>((unique, product) => {
+        const category = product.category.trim()
 
-    // Fetch products
-    useEffect(() => {
-        async function loadCategories() {
-            try {
-                const data = await getCategories()
-                setCategories(data)
-            } catch (error) {
-                console.error("Failed to load categories:", error)
-            } finally {
-                setLoading(false)
-            }
+        const exists = unique.some(
+            (item) => item.toLowerCase() === category.toLowerCase()
+        )
+
+        if (category && !exists) {
+            unique.push(category)
         }
 
-        loadCategories()
+        return unique
     }, [])
 
-    // Search products by name
+    // Search and filter products
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.title
             .toLowerCase()
@@ -49,7 +46,8 @@ export default function ProductsPage() {
 
         const matchesCategory =
             selectedCategory === "all" ||
-            product.category === selectedCategory
+            product.category.trim().toLowerCase() ===
+            selectedCategory.trim().toLowerCase()
 
         const matchesStatus =
             selectedStatus === "all" ||
@@ -58,7 +56,7 @@ export default function ProductsPage() {
         return matchesSearch && matchesCategory && matchesStatus
     })
 
-    // Sort filtered products
+    // Sort products
     const sortedProducts = [...filteredProducts].sort((a, b) => {
         switch (sortBy) {
             case "name-asc":
@@ -93,6 +91,10 @@ export default function ProductsPage() {
         startIndex,
         startIndex + productsPerPage
     )
+    // Reset pagination when filters or search change
+    useEffect(() => {
+        setCurrentPage(1)
+    }, [search, selectedCategory, selectedStatus])
 
     return (
         <div className="space-y-6 p-4 sm:p-6">
@@ -111,13 +113,13 @@ export default function ProductsPage() {
 
                 <Link
                     href="/dashboard/products/new"
-                    className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-medium text-white hover:opacity-90"
+                    className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-medium text-white hover:opacity-90"
                 >
                     + Add Product
                 </Link>
             </div>
 
-            {/* Search and Category Filter */}
+            {/* Search and Filters */}
             <div className="flex flex-col gap-4 sm:flex-row">
 
                 <ProductSearch
@@ -146,7 +148,7 @@ export default function ProductsPage() {
             {/* Products Table */}
             <ProductTable
                 products={paginatedProducts}
-                loading={loading}
+                loading={false}
             />
 
             {/* Pagination */}

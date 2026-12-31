@@ -1,18 +1,13 @@
 "use client"
 
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-    type ReactNode,
-} from "react"
+import { createContext, useContext, useEffect, useState, type ReactNode, } from "react"
 
 import type { Product } from "@/types/product"
 import { mockProducts } from "@/lib/mock-data"
 
 type ProductContextType = {
     products: Product[]
+    loaded: boolean
     addProduct: (product: Product) => void
     updateProduct: (product: Product) => void
 }
@@ -25,7 +20,7 @@ export function ProductProvider({ children }: { children: ReactNode }) {
     const [products, setProducts] = useState<Product[]>(mockProducts)
     const [loaded, setLoaded] = useState(false)
 
-    // Load saved products from Local Storage
+    // Load products from Local Storage
     useEffect(() => {
         const savedProducts = localStorage.getItem("dashboard_products")
 
@@ -46,12 +41,12 @@ export function ProductProvider({ children }: { children: ReactNode }) {
         }
     }, [products, loaded])
 
-    // Add new product
+    // Add product
     function addProduct(product: Product) {
         setProducts((prev) => [...prev, product])
     }
 
-    // Update existing product
+    // Update product
     function updateProduct(updatedProduct: Product) {
         setProducts((prev) =>
             prev.map((product) =>
@@ -66,6 +61,7 @@ export function ProductProvider({ children }: { children: ReactNode }) {
         <ProductContext.Provider
             value={{
                 products,
+                loaded,
                 addProduct,
                 updateProduct,
             }}
@@ -75,7 +71,6 @@ export function ProductProvider({ children }: { children: ReactNode }) {
     )
 }
 
-// Custom hook to access product context
 export function useProducts() {
     const context = useContext(ProductContext)
 

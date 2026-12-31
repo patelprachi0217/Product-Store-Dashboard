@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-
+import { toast } from "react-toastify"
 import ProductForm from "@/components/products/ProductForm"
 import { useProducts } from "@/context/ProductContext"
 import type { Product } from "@/types/product"
@@ -14,7 +14,7 @@ export default function NewProductPage() {
     // Add new product
     function handleAddProduct(product: Product) {
         addProduct(product)
-        alert("Product added successfully!")
+        toast.success("Product added successfully!")
         router.push("/dashboard/products")
     }
 

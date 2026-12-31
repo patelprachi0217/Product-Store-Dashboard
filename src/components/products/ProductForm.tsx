@@ -8,9 +8,8 @@ type ProductFormProps = {
     onSubmit: (product: Product) => void
 }
 
-export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
+export default function ProductForm({ product, onSubmit }: ProductFormProps) {
 
-    // Form data
     const [formData, setFormData] = useState({
         title: product?.title || "",
         description: product?.description || "",
@@ -21,8 +20,10 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
         imageUrl: product?.imageUrl || "",
     })
 
-    // Validation errors
     const [errors, setErrors] = useState<Record<string, string>>({})
+
+    const inputStyle =
+        "w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
 
     // Handle input changes
     function handleChange(
@@ -30,19 +31,14 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
     ) {
         const { name, value } = e.target
 
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }))
-
-        setErrors((prev) => ({
-            ...prev,
-            [name]: "",
-        }))
+        setFormData({ ...formData, [name]: value })
+        setErrors({ ...errors, [name]: "" })
     }
 
-    // Validate form fields
-    function validateForm() {
+    // Validate and submit form
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault()
+
         const newErrors: Record<string, string> = {}
 
         if (!formData.title.trim()) {
@@ -57,22 +53,20 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
             newErrors.category = "Category is required"
         }
 
-        if (formData.price === "") {
-            newErrors.price = "Price is required"
-        } else if (
+        if (
+            !formData.price ||
             !Number.isFinite(Number(formData.price)) ||
             Number(formData.price) <= 0
         ) {
-            newErrors.price = "Price must be greater than 0"
+            newErrors.price = "Enter a valid price greater than 0"
         }
 
-        if (formData.stock === "") {
-            newErrors.stock = "Stock quantity is required"
-        } else if (
+        if (
+            formData.stock === "" ||
             !Number.isInteger(Number(formData.stock)) ||
             Number(formData.stock) < 0
         ) {
-            newErrors.stock = "Stock must be a whole number and cannot be negative"
+            newErrors.stock = "Enter a valid whole number (0 or more)"
         }
 
         if (!formData.sku.trim()) {
@@ -81,30 +75,15 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
         if (!formData.imageUrl.trim()) {
             newErrors.imageUrl = "Image URL is required"
-        } else {
-            try {
-                const url = new URL(formData.imageUrl)
-
-                if (url.protocol !== "http:" && url.protocol !== "https:") {
-                    newErrors.imageUrl = "Enter a valid image URL"
-                }
-            } catch {
-                newErrors.imageUrl = "Enter a valid image URL"
-            }
         }
 
         setErrors(newErrors)
 
-        return Object.keys(newErrors).length === 0
-    }
+        if (Object.keys(newErrors).length > 0) {
+            return
+        }
 
-    // Handle form submission
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault()
-
-        if (!validateForm()) return
-
-        const stockQuantity = Number(formData.stock)
+        const stock = Number(formData.stock)
 
         const newProduct: Product = {
             id: product?.id ?? Date.now(),
@@ -112,13 +91,13 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
             description: formData.description.trim(),
             category: formData.category.trim(),
             price: Number(formData.price),
-            stock: stockQuantity,
+            stock,
             sku: formData.sku.trim(),
             imageUrl: formData.imageUrl.trim(),
             status:
-                stockQuantity === 0
+                stock === 0
                     ? "Out of Stock"
-                    : stockQuantity <= 10
+                    : stock <= 10
                         ? "Low Stock"
                         : "In Stock",
         }
@@ -137,11 +116,10 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
                 <input
                     name="title"
-                    type="text"
                     placeholder="Enter product name"
                     value={formData.title}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.title && (
@@ -159,11 +137,11 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
                 <textarea
                     name="description"
-                    placeholder="Enter product description"
                     rows={4}
+                    placeholder="Enter description"
                     value={formData.description}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.description && (
@@ -181,11 +159,10 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
                 <input
                     name="category"
-                    type="text"
-                    placeholder="Enter product category"
+                    placeholder="Enter category"
                     value={formData.category}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.category && (
@@ -204,12 +181,11 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
                 <input
                     name="price"
                     type="number"
-                    min="0"
                     step="0.01"
-                    placeholder="Enter product price"
+                    placeholder="Enter price"
                     value={formData.price}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.price && (
@@ -219,7 +195,7 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
                 )}
             </div>
 
-            {/* Stock Quantity */}
+            {/* Stock */}
             <div>
                 <label className="mb-2 block text-sm font-medium text-dark">
                     Stock Quantity
@@ -228,12 +204,11 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
                 <input
                     name="stock"
                     type="number"
-                    min="0"
                     step="1"
                     placeholder="Enter stock quantity"
                     value={formData.stock}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.stock && (
@@ -251,11 +226,10 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
                 <input
                     name="sku"
-                    type="text"
-                    placeholder="Enter product SKU"
+                    placeholder="Enter SKU"
                     value={formData.sku}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.sku && (
@@ -273,11 +247,11 @@ export default function ProductForm({ product, onSubmit, }: ProductFormProps) {
 
                 <input
                     name="imageUrl"
-                    type="url"
-                    placeholder="Enter product image URL"
+                    type="text"
+                    placeholder="Enter image URL"
                     value={formData.imageUrl}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primary"
+                    className={inputStyle}
                 />
 
                 {errors.imageUrl && (
