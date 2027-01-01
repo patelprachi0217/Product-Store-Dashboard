@@ -6,6 +6,7 @@ import { toast } from "react-toastify"
 import ProductForm from "@/components/products/ProductForm"
 import { useProducts } from "@/context/ProductContext"
 import type { Product } from "@/types/product"
+import { MoveLeft } from "lucide-react"
 
 export default function NewProductPage() {
     const { addProduct } = useProducts()
@@ -25,9 +26,10 @@ export default function NewProductPage() {
             <div>
                 <Link
                     href="/dashboard/products"
-                    className="text-sm text-gray-500 hover:text-primary"
+                    className="inline-flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-primary"
                 >
-                    ← Back to Products
+                    <MoveLeft size={16} />
+                    Back to Products
                 </Link>
 
                 <h1 className="mt-3 text-2xl font-semibold text-dark">
@@ -43,7 +45,6 @@ export default function NewProductPage() {
             <div className="max-w-3xl rounded-xl border border-gray-200 bg-white p-6">
                 <ProductForm onSubmit={handleAddProduct} />
             </div>
-
         </div>
     )
 }

@@ -6,17 +6,23 @@ import { toast } from "react-toastify"
 import ProductForm from "@/components/products/ProductForm"
 import { useProducts } from "@/context/ProductContext"
 import type { Product } from "@/types/product"
+import { MoveLeft } from "lucide-react"
 
 export default function EditProductPage() {
     const params = useParams()
     const router = useRouter()
 
     const { products, updateProduct, loaded } = useProducts()
+    const slug = params.slug as string
 
-    const id = Number(params.id)
-
-    // Find selected product
-    const product = products.find((item) => item.id === id)
+    // Find product using slug
+    const product = products.find(
+        (item) =>
+            item.title
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, "-") === slug
+    )
 
     // Update product
     function handleUpdateProduct(updatedProduct: Product) {
@@ -25,7 +31,7 @@ export default function EditProductPage() {
         router.push("/dashboard/products")
     }
 
-    // Wait until products are loaded
+    // Loading state
     if (!loaded) {
         return <p className="p-6 text-grey">Loading product...</p>
     }
@@ -50,14 +56,14 @@ export default function EditProductPage() {
 
     return (
         <div className="space-y-6 p-4 sm:p-6">
-
             {/* Page Heading */}
             <div>
                 <Link
                     href="/dashboard/products"
-                    className="text-sm text-grey hover:text-primary"
+                    className="inline-flex items-center justify-center gap-2 text-sm text-grey hover:text-primary"
                 >
-                    ← Back to Products
+                    <MoveLeft size={16} />
+                    Back to Products
                 </Link>
 
                 <h1 className="mt-3 font-heading text-2xl font-semibold text-dark">

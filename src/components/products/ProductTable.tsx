@@ -10,12 +10,7 @@ type ProductTableProps = {
     onEdit: (product: Product) => void
 }
 
-export default function ProductTable({
-    products,
-    loading,
-    onDelete,
-    onEdit,
-}: ProductTableProps) {
+export default function ProductTable({ products, loading, onDelete, onEdit, }: ProductTableProps) {
     return (
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
             <table className="w-full min-w-187.5 text-left text-sm">

@@ -8,11 +8,7 @@ type Props = {
     setSelectedCategory: (value: string) => void
 }
 
-export default function ProductCategoryFilter({
-    categories,
-    selectedCategory,
-    setSelectedCategory,
-}: Props) {
+export default function ProductCategoryFilter({ categories, selectedCategory, setSelectedCategory, }: Props) {
 
     const categoryOptions = [
         { value: "all", label: "All Categories" },

@@ -1,4 +1,3 @@
-
 "use client"
 
 import { X } from "lucide-react"
@@ -11,11 +10,7 @@ type Props = {
     onSubmit: (product: Product) => void
 }
 
-export default function EditProductModal({
-    product,
-    onClose,
-    onSubmit,
-}: Props) {
+export default function EditProductModal({ product, onClose, onSubmit, }: Props) {
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import EditProductModal from "@/components/products/EditProductModal"
 import { useRouter, usePathname } from "next/navigation"
+import { Plus } from "lucide-react"
 
 // Product Components
 import ProductSearch from "@/components/products/ProductSearch"
@@ -26,8 +27,6 @@ export default function ProductsPage() {
     const [currentPage, setCurrentPage] = useState(1)
 
     const productsPerPage = 10
-    const router = useRouter()
-    const pathname = usePathname()
     const [editingProduct, setEditingProduct] = useState<Product | null>(null)
 
     // Get unique categories (ignore uppercase and lowercase differences)
@@ -118,14 +117,11 @@ export default function ProductsPage() {
     // Update product
     function handleUpdateProduct(updatedProduct: Product) {
         updateProduct(updatedProduct)
-
         setEditingProduct(null)
-
         toast.success("Product updated successfully!")
     }
     return (
         <div className="space-y-6 p-4 sm:p-6">
-
             {/* Page Heading */}
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -140,9 +136,10 @@ export default function ProductsPage() {
 
                 <Link
                     href="/dashboard/products/new"
-                    className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-medium text-white hover:opacity-90"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-white hover:opacity-90"
                 >
-                    + Add Product
+                    <Plus size={16} />
+                    Add Product
                 </Link>
             </div>
 
@@ -200,7 +197,6 @@ export default function ProductsPage() {
                     setCurrentPage={setCurrentPage}
                 />
             )}
-
         </div>
     )
 }
