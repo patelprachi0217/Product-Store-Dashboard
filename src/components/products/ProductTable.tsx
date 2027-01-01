@@ -52,7 +52,7 @@ export default function ProductTable({ products, loading, onDelete, onEdit, }: P
                                 {/* Product */}
                                 <td className="px-5 py-4">
                                     <Link
-                                        href={`/dashboard/products/${product.title
+                                        href={`/dashboard/products/${product.id}-${product.title
                                             .toLowerCase()
                                             .trim()
                                             .replace(/\s+/g, "-")}`}

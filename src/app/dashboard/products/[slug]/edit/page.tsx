@@ -13,15 +13,14 @@ export default function EditProductPage() {
     const router = useRouter()
 
     const { products, updateProduct, loaded } = useProducts()
-    const slug = params.slug as string
 
     // Find product using slug
+    const slug = params.slug as string
+
+    const productId = Number(slug.split("-")[0])
+
     const product = products.find(
-        (item) =>
-            item.title
-                .toLowerCase()
-                .trim()
-                .replace(/\s+/g, "-") === slug
+        (item) => item.id === productId
     )
 
     // Update product

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
 import { X, Pencil } from "lucide-react"
 import { toast } from "react-toastify"
@@ -16,25 +16,38 @@ import { formatCurrency, formatCategory, getStatusColor, } from "@/lib/utils"
 export default function ProductDetailsPage() {
     const params = useParams()
     const slug = params.slug as string
+    const router = useRouter()
 
     const { products, loaded, updateProduct } = useProducts()
 
     const [isEditOpen, setIsEditOpen] = useState(false)
 
-    // Find product using slug
+    // Get product ID from URL
+    const productId = Number(slug.split("-")[0])
+
+    // Find product using ID
     const product = products.find(
-        (item) =>
-            item.title
-                .toLowerCase()
-                .trim()
-                .replace(/\s+/g, "-") === slug
+        (item) => item.id === productId
     )
+
 
     // Update product
     function handleUpdateProduct(updatedProduct: Product) {
         updateProduct(updatedProduct)
+
         toast.success("Product updated successfully!")
+
         setIsEditOpen(false)
+
+        // Update URL with the new product name
+        const newSlug = updatedProduct.title
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, "-")
+
+        router.replace(
+            `/dashboard/products/${updatedProduct.id}-${newSlug}`
+        )
     }
 
     if (!loaded) {
