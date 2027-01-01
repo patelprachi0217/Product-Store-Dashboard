@@ -6,7 +6,6 @@ import type { Product } from "@/types/product"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import EditProductModal from "@/components/products/EditProductModal"
-import { useRouter, usePathname } from "next/navigation"
 import { Plus } from "lucide-react"
 
 // Product Components
